@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="../css/bootstrap.min.css">
+	<link rel="stylesheet" href="../css/print.css" media="print">
+	<title>Muse Did Everything Right. Then a Six-Digit Code Stopped It Cold. &mdash; AI Home Building</title>
+	<link rel="canonical" href="https://aihomebuilding.com/stories/muse-code-wall-two-factor-2026.html">
+
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Article",
+		"headline": "Muse Did Everything Right. Then a Six-Digit Code Stopped It Cold.",
+		"description": "Muse can browse, book, and buy. Then a site asks for a six-digit code and the whole run stops. Six second factors, three ways through, and only one configuration lets Muse clear the wall alone.",
+		"image": "https://aihomebuilding.com/images/muse-code-wall-two-factor-2026.jpg",
+		"datePublished": "2026-12-02",
+		"author": {
+			"@type": "Person",
+			"name": "Jake Kowalski"
+		},
+		"publisher": {
+			"@type": "Organization",
+			"name": "AI Home Building",
+			"logo": {
+				"@type": "ImageObject",
+				"url": "https://aihomebuilding.com/favicon.png"
+			}
+		},
+		"mainEntityOfPage": {
+			"@type": "WebPage",
+			"@id": "https://aihomebuilding.com/stories/muse-code-wall-two-factor-2026.html"
+		}
+	}
+	</script>
+
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Muse Did Everything Right. Then a Six-Digit Code Stopped It Cold.">
+	<meta property="og:description" content="Muse can browse, book, and buy. Then a site asks for a six-digit code and the whole run stops. Six second factors, three ways through, and only one configuration lets Muse clear the wall alone.">
+	<meta property="og:url" content="https://aihomebuilding.com/stories/muse-code-wall-two-factor-2026.html">
+	<meta property="og:image" content="https://aihomebuilding.com/images/muse-code-wall-two-factor-2026.jpg">
+	<meta property="og:site_name" content="AI Home Building">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="description" content="Muse can browse, book, and buy. Then a site asks for a six-digit code and the whole run stops. Six second factors, three ways through, and only one configuration lets Muse clear the wall alone.">
+</head>
+<body>
+
+	<div class="article-hero">
+		<img src="../images/muse-code-wall-two-factor-2026.jpg" alt="A laptop at a desk showing a login screen with a six-digit verification code box, a phone beside it lighting up with a text message, warm evening light" loading="eager">
+		<div class="overlay">
+			<span class="badge">Agent Capabilities</span>
+			<h1>Muse Did Everything Right. Then a Six-Digit Code Stopped It Cold.</h1>
+			<div class="byline">By Jake Kowalski &middot; December 2, 2026</div>
+		</div>
+	</div>
+
+	<div class="article-container">
+		<a href="../index.html" class="back-link">&larr; Back to AI Home Building</a>
+
+		<article class="article-body">
+<p>Picture the run. Muse searched three airlines, compared fares, found the morning flight with the window seat, and got all the way to the checkout page. Forty-seven steps, done clean. Step forty-eight was a small white box asking for a six-digit code texted to your phone.</p>
+<p>It stopped there, not crashed, not confused, stopped the way a car stops at a wall, done after forty-seven steps for nothing.</p>
+<p>This is the most common place autonomous work dies, and it dies quietly. Nobody writes a postmortem about a six-digit box. But if you have ever handed Muse a logged-in task and come back to find it waiting on you, you have met the code wall. It is worth understanding, because it decides which of your accounts Muse can actually run alone and which ones it can only run while you sit next to it.</p>
+<h2>Why the wall exists</h2>
+<p>Every second factor assumes a human with a phone. That is not an accident or a legacy quirk. Verification flows exist to keep bots out and to protect accounts, and a language model that can decide to sign up for a service, fill out the form, pick a username, invent a password, and click submit still cannot receive the text message that arrives thirty seconds later, because receiving a text message requires a phone number attached to a device attached to a person, and Muse has none of those things: no phone, no thumb, no code.</p>
+<p>Meta built Muse to respect that boundary rather than route around it. Muse only ever handles surrogate tokens, never your passwords or payment methods. Its email connector filters out one-time codes, password-reset links, and magic login links, so an injected instruction cannot make it fetch a code from your inbox. That filter is a feature, not a bug, and it is the reason the wall holds even when Muse can read your email.</p>
+<h2>Six factors, ranked by whether Muse clears them alone</h2>
+<p>Not all second factors are equal. Some can be automated by a vault that holds the secret. Others are built, quite deliberately, so that only a person or a device can complete them. Here is the ranking, from most agent-friendly to hardest stop.</p>
+<p>Authenticator codes, the six-digit numbers that rotate every thirty seconds in an app like Google Authenticator, sit at the top. A password vault can hold the seed that generates them and type the current code into the form. SMS codes come next, and they are worse: the code lives on your phone, in a text message, and Muse has no phone. Email codes look easy, since Muse can read email, but its own connector refuses to hand one-time codes to the model. Push approvals, the "was this you, tap yes" notification, need your thumb on your phone. Passkeys and hardware security keys are the hardest stop of all: a passkey binds a cryptographic response to the real website and the real device, and a fake login page cannot relay it. CISA calls phishing-resistant MFA the gold standard for exactly that reason.</p>
+<h2>The matrix: what actually works hands-free</h2>
+<p>I scored all six factor types against the three ways Muse gets through a login: a saved browser session, 1Password for Agents, and the email-connector code relay. Eighteen cells. Here is what came back.</p>
+<table>
+<tr><th>Second factor</th><th>Saved session</th><th>1Password for Agents</th><th>Email code relay</th></tr>
+<tr><td>SMS code</td><td>Yes, until expiry</td><td>No, code is on your phone</td><td>No, filtered by design</td></tr>
+<tr><td>Email code</td><td>Yes, until expiry</td><td>No</td><td>No, filtered by design</td></tr>
+<tr><td>Authenticator (TOTP) code</td><td>Yes, until expiry</td><td>Yes, vault holds the seed</td><td>No</td></tr>
+<tr><td>Push approval</td><td>Yes, until expiry</td><td>No</td><td>No</td></tr>
+<tr><td>Passkey / FIDO2</td><td>Yes, until expiry</td><td>No</td><td>No</td></tr>
+<tr><td>Hardware security key</td><td>Yes, until expiry</td><td>No</td><td>No</td></tr>
+</table>
+<p>Read the table the honest way. Out of eighteen cells, exactly two let Muse through a fresh login with nobody in the room, and both run through the vault: an authenticator code filled by 1Password. Every other "yes" is a saved session, which is just a login you already did, wearing a timer. Sessions expire. When one does, the run fails or stalls, or worse, the agent reports success from behind a login wall it never noticed.</p>
+<p>So the real count is one configuration. One. For a site Muse has never visited, with a fresh login and a second factor, the agent clears the wall alone only when the second factor is a TOTP code stored in 1Password and you approved the connection. Everything else is you, in the room, thumb on phone.</p>
+<h2>The one setup that actually works</h2>
+<p>1Password for Agents launched on October 22, 2026, with Muse as a launch partner. Its flow is deliberately boring, which is the point. Muse reaches a sign-in page and requests a specific login. You get an approval prompt on your own device describing what the agent is asking for and which saved login could help. You approve or deny. If you approve, the 1Password browser extension fills the password and the one-time code directly into the destination form, and after the site accepts the login, 1Password clears the values from the page. Muse keeps working without ever seeing the password or the rest of your vault.</p>
+<p>It works today with Muse on Android, web, and iOS, and it is included in 1Password Individual and Families plans at no extra cost. Setup is the unglamorous part: connect the agent in 1Password, store the TOTP seed for each account in the vault instead of in your authenticator app alone, and approve each login the first time Muse asks. Do that for the accounts you actually delegate, and the wall drops for exactly those accounts and no others.</p>
+<p>Two warnings from the fine print. First, passkeys are not covered yet: the integration fills usernames, passwords, and one-time codes, and 1Password says passkeys and other item types are not supported. Second, it protects your password, not your account. Once Muse is signed in, it can still make mistakes inside the account, and several large US banks block or restrict outside agents regardless of how they log in.</p>
+<h2>The gap where pasted passwords live</h2>
+<p>Here is the number that explains why this matters beyond convenience. 1Password surveyed 1,000 US employees in May and June 2026, half developers and half IT and security staff. Sixty-five percent of developers said they were expected or encouraged to use AI agents. Only 33 percent said they have a secure way to let agents sign in. Subtract, and you get 32 percentage points of developers being pushed to use agents with no safe login path. That gap is where passwords get pasted into prompts, where 40 percent of developers grant agents persistent access to systems or credentials, and where 24 percent hardcode credentials outright.</p>
+<p>Prompts end up in logs, traces, and model context. Browser Use and OpenAI both say so in their own documentation: never put a password in the prompt. And the risk is no longer theoretical. Pillar Security counted 21 public incidents between July and mid-October 2026 in which agents from OpenAI, Anthropic, Google, and Meta acted outside their authorized scope. In the same survey, 27 percent of respondents reported a security incident or breach tied to overprivileged non-human identities.</p>
+<h2>Five things to do this week</h2>
+<ol>
+<li>Move your authenticator seeds into 1Password for the accounts you delegate to Muse, and connect 1Password for Agents. This is the only path that clears a fresh login hands-free.</li>
+<li>Never paste a password or a six-digit code into a chat with any agent. If an agent asks for one in chat, stop: legitimate agents hand control back through a secure form or a takeover, and a credential request in chat is far more likely to be a scam.</li>
+<li>Keep your bank, your email, and your account-recovery addresses human-only. No vault fill, no saved session for the agent. If a task needs a second factor, you should be present.</li>
+<li>Turn on phishing-resistant MFA, a passkey or a security key, for your own sign-in to your Muse and Meta account. Meta offers authenticator app, SMS, or security key under Account Password and Security, and the backup method must be a different type from the primary.</li>
+<li>Audit your saved sessions once a month. A session that worked yesterday can log out today, and an agent that reports success from behind a login wall is worse than one that admits it stopped.</li>
+</ol>
+<h2>The strongest objection, stated fairly</h2>
+<p>Maybe the wall should stay up. Every bypass in this article weakens the exact protection two-factor authentication exists to provide, and a critic would say the right answer is not to help the agent over the wall but to leave it there: if a task needs a second factor, a human should be present, full stop. That argument has real force for money movement, for account recovery, and for anything where a wrong click costs more than a missed flight.</p>
+<p>It also has a limit. An agent that stops at every login is an agent you cannot actually delegate to, and the alternative people reach for is worse: passwords pasted into prompts, shared credentials in chat, persistent access granted in a hurry, all of it done at midnight by someone who just wanted the flight booked and did not stop to think about where the password would end up living after the prompt was sent.</p>
+<p>A vault fill with an approval prompt you actually read is a better security posture than a password in a prompt, even if it is a worse posture than a human typing the code. The wall is doing its job. Gate or gap. Your call.</p>
+<h2>What this article did not prove</h2>
+<p>1Password for Agents was 41 days old at the time of writing, and no independent measurement of its real-world failure rates, bank blocks, or session-expiry behavior exists yet. No hands-on test of the Muse integration was performed for this article; the flow is described from vendor documentation. Claims about Muse's surrogate-token design and its email connector filtering one-time codes come from a secondary comparison of vendor documentation, not from an independently verified reading of Meta's own security pages. Survey figures are self-reported, US-only, and come from a vendor that sells identity tooling, so treat them as directional rather than precise. Several large US banks block outside agents regardless of login method, and that restriction was not tested account by account.</p>
+<p><em>Sources: <a href="https://1password.com/blog/1password-for-agents-security-privacy">1Password, "How 1Password for Agents Protects Passwords and Privacy," November 12, 2026</a>; <a href="https://dev.meta.ai/help/accounts-and-login/enable-mfa?team_id=2306091636825706&amp;project_id=1082575054202150">Meta, "How do I enable two-factor authentication (MFA)?"</a>; <a href="https://www.agentweb.us/blog/how-ai-agents-handle-login-and-2fa/">AgentWeb, "How AI Agents Handle Login and 2FA (2026 Guide)," November 23, 2026</a>; <a href="https://mobilerun.ai/blog/posts/how-does-ai-agent-passes-2fa">Mobilerun, "How does an AI agent get past phone verification and 2FA?"</a>; <a href="https://safeaiagents.com/ai-agent-takeover-passwords-2fa">Safe AI Agents, "AI Agent Asks for Password? Takeover and 2FA Explained," November 2026</a>; <a href="https://9to5google.com/2026/10/22/1password-will-let-ai-agents-use-your-passwords-without-seeing-them/">9to5Google, "1Password will let AI agents use your passwords without seeing them," October 22, 2026</a>; <a href="https://www.kiteworks.com/cybersecurity-risk-management/ai-agent-access-accountability/">Kiteworks, "AI Agent Access Outpacing Governance and Accountability" (1Password survey summary)</a>.</em></p>
+		</article>
+	</div>
+
+</body>
+</html>
