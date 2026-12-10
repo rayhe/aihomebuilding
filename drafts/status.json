@@ -1,5 +1,10 @@
 {
-  "current": null,
+  "current": {
+    "slug": "muse-approval-fatigue-allow-always-2026",
+    "phase": "DRAFT",
+    "journalist": "Elena Vasquez",
+    "started": "2026-12-10T01:12:00-08:00"
+  },
   "note_2026_12_09_03_ship_hold": "SHIP held 03:05: Publish #843 already today (07653529, 01:05 PST; 1/day cap; anchored git log --grep=^Publish # count=1). Slug muse-holiday-returns-deadline-manager-2026 (Priya Greenwood, critique round 1 pass, avg 8.67) stays in SHIP; ships Dec 10. Gates re-verified: 0 em dashes, 0 banned phrases, The-starters 0% (0/55), hero real JPEG 1920x1280 (467211 bytes). Draft 14061 bytes in drafts/. Next SHIP run moves draft to stories/ + hero to images/ + updates index.html/sitemap/article count + updates datePublished/byline to publish date. Pre-existing modifications/deletions and untracked media-generation leftovers left untouched.",
   "note_2026_12_03_19": "SHIP held 19:01: daily cap reached (Publish #837 today, 27ffca7b, 01:04 PST; anchored git log --grep=^Publish # count=1). Slug muse-memory-what-it-keeps-forget-audit-2026 (Catherine Chen, critique round 0, all 7 critics 8.5+, avg 8.84, gates green: 0 em dashes, The-starters 1.1% (1/89), banned 0) stays in SHIP. Draft in drafts/ (14909 bytes); hero already in images/ (395307 bytes, real JPEG ffd8, 1920x1280) - next SHIP run skips hero move, moves draft to stories/ + updates index.html/sitemap/article count. Rebuild section this run: Capabilities directory 74->75, added MECCA: Beauty Products, Shopped in Chat entry (Shopping & Payments) sourced to Meta Newsroom Nov 17 2026 Australia launch post + PPC Land Nov 2026 (MECCA among nine early local partners; buy beauty products through MECCA in Muse; honest limit stated: progressive rollout, no MECCA go-live date, no MECCA-specific detail on shade matching, samples or delivery, Australia-only). Intro verified line updated (newest entry clause now MECCA). New content 0 em dashes (added-lines grep), banned 0. validate.sh PASSED (counts consistent, no dup cards, all hrefs/sitemap URLs resolve, all Muse stories carded; 721 sitemap URLs). Pre-existing working-tree deletions/modifications and untracked media-generation leftovers left untouched.",
   "hero_cache_bust": "1f8b9d1f",
