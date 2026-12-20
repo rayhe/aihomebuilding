@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="../css/bootstrap.min.css">
+	<link rel="stylesheet" href="../css/print.css" media="print">
+	<title>Muse's Voice Now Costs Developers 2 Cents a Minute, Silence Included. Turn Delegation On or It Guesses. &mdash; Muse at Work</title>
+	<link rel="canonical" href="https://aihomebuilding.com/stories/muse-realtime-voice-two-cents-silence-2026.html">
+
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Article",
+		"headline": "Muse's Voice Now Costs Developers 2 Cents a Minute, Silence Included. Turn Delegation On or It Guesses.",
+		"description": "Meta opened Muse Realtime Voice to developers on December 17 at $0.02 per connected minute, silence included, through the Meta Model API, LiveKit, and Pipecat. Delegation to a reasoning backend costs extra and is off by default, sessions cap at 60 minutes, and there is no direct phone or WebRTC connection.",
+		"image": "https://aihomebuilding.com/images/muse-realtime-voice-two-cents-silence-2026.jpg",
+		"datePublished": "2026-12-21",
+		"author": {
+			"@type": "Person",
+			"name": "Jake Kowalski"
+		},
+		"publisher": {
+			"@type": "Organization",
+			"name": "Muse at Work",
+			"logo": {
+				"@type": "ImageObject",
+				"url": "https://aihomebuilding.com/favicon.png"
+			}
+		},
+		"mainEntityOfPage": {
+			"@type": "WebPage",
+			"@id": "https://aihomebuilding.com/stories/muse-realtime-voice-two-cents-silence-2026.html"
+		}
+	}
+	</script>
+
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Muse's Voice Now Costs Developers 2 Cents a Minute, Silence Included. Turn Delegation On or It Guesses.">
+	<meta property="og:description" content="Meta opened Muse Realtime Voice to developers on December 17 at $0.02 per connected minute, silence included, through the Meta Model API, LiveKit, and Pipecat. Delegation to a reasoning backend costs extra and is off by default, sessions cap at 60 minutes, and there is no direct phone or WebRTC connection.">
+	<meta property="og:url" content="https://aihomebuilding.com/stories/muse-realtime-voice-two-cents-silence-2026.html">
+	<meta property="og:image" content="https://aihomebuilding.com/images/muse-realtime-voice-two-cents-silence-2026.jpg?v=6963dce5">
+	<meta property="og:site_name" content="Muse at Work">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="description" content="Meta opened Muse Realtime Voice to developers on December 17 at $0.02 per connected minute, silence included, through the Meta Model API, LiveKit, and Pipecat. Delegation to a reasoning backend costs extra and is off by default, sessions cap at 60 minutes, and there is no direct phone or WebRTC connection.">
+</head>
+<body>
+
+	<div class="article-hero">
+		<img src="../images/muse-realtime-voice-two-cents-silence-2026.jpg?v=6963dce5" alt="A restaurant owner wearing a headset at a wooden host stand in warm evening light, tapping a tablet showing a reservation list, a smartphone and a small white pocket AI mascot figurine on the counter, diners blurred behind her" loading="eager">
+		<div class="overlay">
+			<span class="badge">Capabilities</span>
+			<h1>Muse's Voice Now Costs Developers 2 Cents a Minute, Silence Included. Turn Delegation On or It Guesses.</h1>
+			<div class="byline">By Jake Kowalski &middot; December 21, 2026</div>
+		</div>
+	</div>
+
+	<div class="article-container">
+		<a href="../index.html" class="back-link">&larr; Back to Muse at Work</a>
+
+		<article class="article-body">
+<p>Picture a host stand at 7 p.m. on a Friday. Phone ringing, a couple asking about the patio, somebody else wants to move a reservation, and your one host is seating a table of six. That ringing phone is the job Meta just priced at 2 cents a minute.</p>
+<p>On December 17, Meta opened Muse Realtime Voice to outside developers. It is the speech-to-speech model that already powers voice conversations inside Muse, now available through the Meta Model API and through LiveKit and Pipecat, two frameworks people use to build voice agents. Pick from over 200 voices, speak in 11 verified languages, and let it answer while a backend agent checks the reservation book. Cheap, fast, and easy to wire up wrong. Two settings decide whether you get a good host or a confident liar with a meter running.</p>
+
+<h2>What you actually bought</h2>
+<p>Speech-to-speech means audio in, audio out, with no separate transcription step and no separate text-to-speech step bolted on. Meta says replies start within a few hundred milliseconds and that the model already handles millions of conversations inside Muse. Treat both as Meta claims until your own callers vote, but the architecture is the interesting part anyway.</p>
+<p>Voice model does the talking. It does not call your tools. When a caller asks something that needs a lookup, deeper reasoning, or an action, it says it is on it, hands the job to a Muse text model or to your own agent, and keeps the conversation going while that work runs in the background. Results come back between turns, so it does not talk over the caller. LiveKit's launch demo shows the pattern cleanly: a caller asks about patio seating, gets an answer to a simpler question right away, then hears that a 7:30 patio table is open and gets it booked under their name.</p>
+<p>That split is why this matters beyond a cheaper voice. Your booking rules, your inventory, your policies stay in your agent. Muse supplies ears, mouth, turn-taking, and interruption handling. When a caller cuts in mid-sentence, the reply stops and the model picks up from the interruption. Swap one model string in a LiveKit session, <code>meta/muse-realtime-voice-1.0</code>, and an existing agent keeps its tools and gains a voice. Through LiveKit Inference you do not even need a separate Meta key. Bring your own key instead if you want the direct plugin or the raw WebSocket.</p>
+
+<h2>Run the meter before you run the demo</h2>
+<p>Session time costs $0.02 per minute, metered per second, from the handshake until the socket closes. Silence bills at full rate. Meta's developer docs say so in plain language, twice, which tells you exactly where the first surprise bills will come from.</p>
+<table>
+<tr><th>Connected time</th><th>Voice cost</th><th>Reality check</th></tr>
+<tr><td>3-minute reservation call</td><td>$0.06</td><td>Before delegation, framework, and phone costs</td></tr>
+<tr><td>10-minute support call</td><td>$0.20</td><td>Silence and hold time included</td></tr>
+<tr><td>60-minute maximum session</td><td>$1.20</td><td>Server closes the socket at the cap</td></tr>
+<tr><td>1,000 calls averaging 4 minutes</td><td>$80</td><td>Voice layer only, for a busy month of Fridays</td></tr>
+<tr><td>One session left open 30 minutes after hangup</td><td>$0.60</td><td>Pure leak, and 100 leaks cost $60</td></tr>
+</table>
+<p>Delegation bills on top. A Muse backend charges its normal token rates, and each web search it runs charges per query. Your total per call depends on how often the voice model hands work off and which backend you pick, so nobody can read a final bill off the price sheet. Budget with a pilot, not a spreadsheet fantasy: run 100 real calls, log connected seconds and delegation calls separately, and price the average before you promise anyone a number.</p>
+<p>Closing sessions is a billing feature, not housekeeping. End the session the moment the caller disconnects, cap how many sessions one user can open, and alert on sessions that run long with no speech. A stuck socket is a taxi meter in an empty cab.</p>
+
+<h2>Delegation is off by default, and that is the trap</h2>
+<p>Read this part twice. Unless you set delegation in the handshake, the voice model answers from its own knowledge alone. Meta's docs warn that it cannot look anything up in that mode and can answer a request for live information, such as the weather, with details it made up. A friendly voice inventing your Saturday hours is worse than a busy signal.</p>
+<p>So turn delegation on for anything factual, and decide the boundary on purpose. Menu questions and opening hours can come from instructions you control. Availability, prices, account status, and anything with a date attached should delegate to a backend that checks a real system. Give the backend tools with narrow permissions, read the reservation book before it writes to it, and require a confirmation turn before it books, cancels, or charges anything. Voice makes errors feel personal because the caller heard a person promise something.</p>
+<p>Security has the same shape. Your Model API key rides in the handshake, so whatever opens the connection holds your key. Never put that key in a web page or a mobile app. Callers connect to a server you run, your server checks who they are and opens the session, or LiveKit and Pipecat act as that relay with WebRTC client SDKs for web, iOS, and Android. Skip the relay and anyone who extracts the key spends your budget at 2 cents a minute, in parallel.</p>
+
+<h2>Limits that shape the product</h2>
+<p>Sessions cap at 60 minutes with no resume token. Longer conversations mean opening a new session and feeding it recent turns or a summary, up to 8,192 tokens of preseeded history. Fine for reservations. Awkward for a long intake interview, and worth designing around before a caller hits the wall mid-sentence.</p>
+<p>There is no direct WebRTC or SIP connection to Muse Realtime Voice. Browsers and phones reach it through your relay or a framework, and actual phone numbers need a telephony bridge in that stack. Audio runs at 24 kilohertz and must arrive in real time, so dumping a whole recording into a session gets it closed. Keep sending audio, including silence, or a client that sends nothing for about two minutes loses the connection. Turn-based replies also mean the model waits for the caller to finish, which suits most service calls and will frustrate anyone expecting true overlap.</p>
+<p>Benchmarks need the same cold water. Meta reports 87 on the Artificial Analysis Speech-to-Speech Index at $1.41 per hour of input audio, with a Muse Ember backend, from a private evaluation scored against a December 16 leaderboard. Input audio means question audio only in that accounting. Useful signal, not a production invoice and not a promise about your callers, your accents, or your noisy dining room.</p>
+
+<h2>Best argument against me</h2>
+<p>Plenty of builders will say I am overcomplicating a 2-cent voice. Wire it up, let it answer, measure later. For a prototype or an internal tool, sure. Fire away.</p>
+<p>Customer-facing voice is different because the failure modes are billing and trust, and both compound quietly. Silence billing punishes sloppy session handling every minute. Delegation left off punishes you in invented facts, delivered warmly, in a voice you chose. Neither shows up in a five-minute demo with a quiet room and a script. Both show up on the first Friday night.</p>
+
+<h2>What we did not prove</h2>
+<p>We did not run a live Muse Realtime Voice session for this piece, so latency, accent handling, interruption quality, and how often delegation fires on messy real speech remain unverified here. Meta has not published a per-call total including delegation, and framework and telephony costs sit outside its price sheet entirely. Whether callers accept a Muse voice from a business they trust is a question only your call logs can answer.</p>
+<p>What stands is enough to act on. Muse's voice costs developers 2 cents per connected minute, silence included, with delegation billed separately and off until you turn it on. Start with one narrow job, a relay or framework in front of your key, delegation wired to real systems, and a hard rule that sessions close on hangup. Do that and the ringing phone at the host stand gets answered for pennies. Skip it and you bought a meter that bills quiet rooms while a pleasant voice guesses.</p>
+
+<p><em>Sources: Meta AI Research, "Introducing Muse Realtime Voice," December 17, 2026; Meta Model API documentation, "Speech to speech with Muse Realtime Voice" and "Build voice agents with LiveKit and Pipecat," dev.meta.ai, checked December 20, 2026; LiveKit, "Add Muse Realtime Voice from Meta to the voice agent you already run," December 17, 2026.</em></p>
+		</article>
+	</div>
+
+</body>
+</html>
