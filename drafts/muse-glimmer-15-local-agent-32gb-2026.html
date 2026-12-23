@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="../css/bootstrap.min.css">
+	<link rel="stylesheet" href="../css/print.css" media="print">
+	<title>Meta's Best Local Agent Model Fits in 32 GB and Says I Don't Know Half the Time &mdash; Muse at Work</title>
+	<link rel="canonical" href="https://aihomebuilding.com/stories/muse-glimmer-15-local-agent-32gb-2026.html">
+
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Article",
+		"headline": "Meta's Best Local Agent Model Fits in 32 GB and Says I Don't Know Half the Time",
+		"description": "Muse Glimmer 1.5 is a 30B open-weights model that runs a serious coding agent on one consumer GPU or a 32 GB Mac, offline. Independent testing puts it first among open models under 40B, with one glaring weakness: it declines half of knowledge questions.",
+		"image": "https://aihomebuilding.com/images/muse-glimmer-15-local-agent-32gb-2026.jpg",
+		"datePublished": "2026-12-23",
+		"author": {
+			"@type": "Person",
+			"name": "Jake Kowalski"
+		},
+		"publisher": {
+			"@type": "Organization",
+			"name": "Muse at Work",
+			"logo": {
+				"@type": "ImageObject",
+				"url": "https://aihomebuilding.com/favicon.png"
+			}
+		},
+		"mainEntityOfPage": {
+			"@type": "WebPage",
+			"@id": "https://aihomebuilding.com/stories/muse-glimmer-15-local-agent-32gb-2026.html"
+		}
+	}
+	</script>
+
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Meta's Best Local Agent Model Fits in 32 GB and Says I Don't Know Half the Time">
+	<meta property="og:description" content="Muse Glimmer 1.5 is a 30B open-weights model that runs a serious coding agent on one consumer GPU or a 32 GB Mac, offline. Independent testing puts it first among open models under 40B, with one glaring weakness: it declines half of knowledge questions.">
+	<meta property="og:url" content="https://aihomebuilding.com/stories/muse-glimmer-15-local-agent-32gb-2026.html">
+	<meta property="og:image" content="https://aihomebuilding.com/images/muse-glimmer-15-local-agent-32gb-2026.jpg?v=24a1c0a0">
+	<meta property="og:site_name" content="Muse at Work">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="description" content="Muse Glimmer 1.5 is a 30B open-weights model that runs a serious coding agent on one consumer GPU or a 32 GB Mac, offline. Independent testing puts it first among open models under 40B, with one glaring weakness: it declines half of knowledge questions.">
+</head>
+<body>
+
+	<div class="article-hero">
+		<img src="../images/muse-glimmer-15-local-agent-32gb-2026.jpg?v=24a1c0a0" alt="A home workstation in warm evening light with an open desktop PC showing a single large graphics card, a laptop with a dark blank terminal screen, headphones, a mug, and a small white pocket AI mascot figurine beside the keyboard" loading="eager">
+		<div class="overlay">
+			<span class="badge">Capabilities</span>
+			<h1>Meta's Best Local Agent Model Fits in 32 GB and Says I Don't Know Half the Time</h1>
+			<div class="byline">By Jake Kowalski &middot; December 23, 2026</div>
+		</div>
+	</div>
+
+	<div class="article-container">
+		<a href="../index.html" class="back-link">&larr; Back to Muse at Work</a>
+
+		<article class="article-body">
+<p>Pull the network cable. A serious coding agent should still work, and that simple test, which hosted assistants fail by definition, is the bet behind <a href="https://research.meta.ai/blog/muse-glimmer-1-5">Muse Glimmer 1.5</a>, released December 18 as a 30-billion-parameter dense multimodal model built to run on a Mac or a PC with a single consumer GPU, with or without an internet connection. Weights are out under Apache 2.0 on dev.meta.ai and Hugging Face, in full precision plus two 4-bit quantized variants, with no Meta API and no meter running, so the machine is yours, the electricity bill is yours, and every failure at 2 a.m. is also, unavoidably, yours.</p>
+<p>Local models have promised this for years and mostly delivered a chatbot that folds on real work, which is why the independent numbers matter more than the launch adjectives. Glimmer 1.5 looks genuinely different on agentic coding, and it carries one weakness so specific that it should shape how you deploy it: asked factual questions, it now declines to answer about half the time.</p>
+
+<h2>Independent score: first under 40B, by a lot</h2>
+<p><a href="https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5">Artificial Analysis</a> scored Glimmer 1.5 at 31 on its Intelligence Index v5.1, the highest of any open-weights model under 40B parameters and seven points clear of Qwen4 35B A3B at 24, while at 30B it also sits ahead of MiMo-V2.6-Pro at 27 with 1.02 trillion parameters and Mistral Large 4 at 24 with 1.05 trillion, only four points behind Amazon Ergo at 35 with 1.1 trillion. Read that again. A model that fits on your desk is trading punches with models roughly thirty times its size, and the gap is not a rounding error or a cherry-picked subtest.</p>
+<p>Agentic coding is where the jump lives, with Terminal-Bench 4.1 rising from 0.5 percent on Glimmer 1.0 to 34.8 percent, FrontierCode-AA 2.0 climbing from 1.3 percent to 26.2 percent and roughly matching far larger models, and AA-Briefcase jumping from 487 to 1,545 Elo. Meta's own table tells a similar story, DeepSWE v1.1 at 74.1 against 4.4 for the predecessor and AutomationBench-AA at 65.0 against 6.8, though Meta compares 1.5 at xhigh reasoning effort against 1.0 at high, so every generational brag needs that footnote attached before it leaves your mouth.</p>
+<p>One version trap is worth knowing before you quote anyone at a meetup: Meta cites a score of 34, Artificial Analysis now shows 31, and both can be honest because Meta used Intelligence Index v5.0.2 while <a href="https://modelbrief.app/muse-glimmer-1-5/articles/benchmarks/">the index moved to v5.1 on launch day</a>, lowering scores across the board. Quote 31. Name the version. Move on.</p>
+
+<h2>Does it actually fit? Do the memory math</h2>
+<p>Meta says 32 GB of RAM is enough for a million tokens of context using 4-bit KV-cache quantization, and checking the fine print shows the claim survives, barely, because INT4 weights plus a 1M-token KV cache take about 22.1 GiB while runtime compute and activation buffers add another 2.5 to 3.5 GiB that the headline number excludes. Add them and you get roughly 24.6 to 25.6 GiB before your operating system, your editor, and the browser tab graveyard you refuse to close, which on a 32 GB machine leaves about 6 to 7 GiB of headroom at full context. Workable. Not roomy. On a 24 GiB card in the RTX 4090 class, full context does not fit at all, and Meta says those cards get 512K context or 1M with the vision encoder offloaded to CPU, a compromise you will feel every time a long agent run starts swapping.</p>
+<p>Pick INT4 for Apple Silicon, pre-Blackwell NVIDIA, AMD, Intel, and CPUs, at a measured 2.0 percent average accuracy degradation across 16 benchmarks, or NVFP4 for Blackwell and newer NVIDIA cards at about 21.8 GiB and 1.3 percent degradation, with both variants shipping alongside DFlash-2 speculative-decoding drafters. Meta also open-sourced muse-inference, an engine built on PyTorch, ExecuTorch, and Helion that starts a local HTTP server with tool calling and multi-session support, and setup is three commands: <code>uv pip install muse-inference</code>, then <code>muse-inference pull glimmer_1_5</code>, then <code>muse-inference serve</code>. Inputs cover text, image, and video, reasoning effort runs from low to xhigh, llama.cpp, ExecuTorch, vLLM, and SGLang are supported with TorchTitan for fine-tuning, and the <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B">model card</a> lists about 29.6B total parameters including a 1.8B perception encoder, with a knowledge cutoff of February 28, 2026.</p>
+
+<h2>A brain without hands</h2>
+<p>Here is the part launch posts will not stress, because it complicates the victory lap: Glimmer 1.5 is a model, not Muse the personal agent, and downloading it gets you reasoning, coding, and tool calling without Gmail, calendar, a browser that logs in for you, durable memory, scheduled work, approval cards, or a phone number. Hosted Muse is a whole product wrapped around a model, connectors and a virtual machine and skills and supervision and someone else keeping the lights on, while Glimmer hands you the engine, a parts catalog, and a cheerful wish of good luck building the car.</p>
+<p>That trade cuts both ways, and for some jobs it is exactly right, from client code that cannot leave the building and medical or legal documents on a machine with no network, to a workshop, a boat, a field site, or a country where the hosted product has not launched yet. Offline also means unmetered, so agent loops can run all night on your own watts with no per-token bill, and since Meta is not serving Glimmer 1.5 on its API at launch, local or third-party hosting are the only routes available anyway.</p>
+<p>Plan the harness before you download more than 20 gigabytes, because a useful local agent needs a tool layer with permission checks, a sandbox for code execution, search or retrieval for facts, logging you can actually audit, and human confirmation before irreversible actions, which the model card itself recommends. Open weights also mean safeguards can be weakened or removed by fine-tuning, so a modified copy inherits none of the released checkpoint's safety results, and any Glimmer you did not download from Meta's own repositories should be treated as untrusted software wearing a friendly name.</p>
+
+<h2>Half the knowledge questions, declined</h2>
+<p>Now the weakness, stated plainly and without the launch-day varnish. Artificial Analysis found AA-Omniscience accuracy fell from 28 percent to 21 percent, among the lowest compared, while Glimmer 1.5 declines to answer 51 percent of knowledge questions, up from 5 percent, and that new caution cuts its hallucination rate from 84 percent to 34 percent. For an agent, the trade is defensible and maybe even good, because a system that says it does not know and then reaches for a tool beats one that invents a confident answer and acts on it before anyone can intervene. For a pocket encyclopedia, it is a dud. Pair Glimmer with search, your own documents, or a retrieval index, never let it be the sole source on a fact that matters, and remember that a February 2026 cutoff means current events were never on the menu in the first place.</p>
+<p>What remains unproven deserves equal billing, since speed and memory figures are Meta's own, measured at batch size 1 with speculative decoding, while Artificial Analysis published no speed, latency, or cost-per-task data at all. Nobody independent has yet shown a week of real local agent work with crashes, thermal throttling, updates, and a 32 GB machine simultaneously trying to be your daily computer, your video call, and your build server. Benchmarks say the brain got much smarter. Your mileage, on your hardware, with your harness, is still yours to measure.</p>
+
+<h2>Who should bother this week</h2>
+<p>Run it if you have 32 GB of RAM or a 24 GiB-plus GPU, work with code or documents that should stay local, and genuinely enjoy being your own IT department, and start at 512K context even if your machine can hold 1M because headroom beats bragging rights when the editor and the model start fighting over memory. Keep hosted Muse, or whatever agent already runs your life, for email, calendar, bookings, and anything needing connectors, approvals, and a company to blame when a form gets submitted wrong. Skip Glimmer if you want an assistant rather than a project, if your machine has 16 GB and a dream, or if factual recall is the whole job.</p>
+<p>Meta just put a top-tier small agent model on your desk, free, under a permissive license, with the network cable optional. The catch is honest and visible: it knows less than it acts, and it arrives without hands. Build the hands carefully, feed it facts through tools, keep the approvals human where the damage would be permanent, and a local agent stops being a demo and becomes the one computer in your life that works for you and reports to nobody.</p>
+		</article>
+	</div>
+
+</body>
+</html>
