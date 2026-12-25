@@ -1,7 +1,7 @@
 {
   "current": {
     "slug": "muse-enterprise-boss-agent-2027",
-    "phase": "DRAFT",
+    "phase": "CRITIQUE",
     "journalist": "Marcus Washington",
     "started": "2026-12-25T01:10:00-08:00",
     "round": 0
@@ -927,5 +927,6 @@
   "note_2026_12_24_23": "SHIP held 23:01: daily cap reached (Publish #858 today; anchored git log count=1). Slug muse-piccadilly-christmas-chores-2026 (Priya Greenwood) stays in SHIP for Dec 25 as #859. Rebuild section this run: Capabilities directory 104->105, added The Feed: A Personal Newspaper Muse Writes for You (Scheduled & Background). Sourced to Meta Sep 8 2026 launch walkthrough (finance mornings, book evenings, prompt-steered, posts written just for you) + MetaMuseAI.site Oct 5 2026 hands-on (Your feed prompt edit/generate, default brief, heart + Discuss, connected-account items mixed in). Honest limits: Help Center does not document Feed/Ideas/Goals tabs, no Feed in WhatsApp version, AI-written summaries need source checks. Intro joins-this-run sentence appended. New content 0 em dashes, banned 0. validate.sh PASSED (761 sitemap URLs). Pre-existing working-tree deletions/modifications and untracked media-generation leftovers left untouched.",
   "note_2026_12_25_01_ship": "SHIP 01:0x PST Dec 25: Publish #859 muse-piccadilly-christmas-chores-2026 (Priya Greenwood). Moved draft to stories/, hero to images/ (real JPEG 1920x1280), index featured+grid card, counts 738->739 / 76->77, sitemap entry, writers.html Priya item (8->9 articles). Phase QA.",
   "note_2026_12_25_01_qa": "QA PASS #859 (3f079fef) 01:07 PST: all live checks green (story/hero/index/sitemap/writers clean URL). current=null. Continuing to RESEARCH for Dec 26 article per do-as-many-phases rule; daily cap used by #859 so next article ships Dec 26 at earliest.",
-  "note_2026_12_25_01_research": "RESEARCH 01:10 Dec 25: muse-enterprise-boss-agent-2027 (Marcus Washington). Muse for Enterprise H1 2027 per Chris Cox memo via The Information/Reuters Dec 17, unconfirmed by Meta, sales org + Accenture/Deloitte/IBM. 5 sources incl Meta for Business Dec 10 and Meta Help Center privacy page. Original: 8-question known/unknown audit (2 answered, 6 blank) + Sep->Dec->H1 ladder. Kill test pass. Phase DRAFT."
+  "note_2026_12_25_01_research": "RESEARCH 01:10 Dec 25: muse-enterprise-boss-agent-2027 (Marcus Washington). Muse for Enterprise H1 2027 per Chris Cox memo via The Information/Reuters Dec 17, unconfirmed by Meta, sales org + Accenture/Deloitte/IBM. 5 sources incl Meta for Business Dec 10 and Meta Help Center privacy page. Original: 8-question known/unknown audit (2 answered, 6 blank) + Sep->Dec->H1 ladder. Kill test pass. Phase DRAFT.",
+  "note_2026_12_25_01_draft": "DRAFT 01:15 Dec 25: muse-enterprise-boss-agent-2027 (Marcus Washington, 1388 words, dated Dec 26 for ship day). Hero real JPEG ffd8 1920x1280 466721 bytes v=477943f0, visually verified office/badge/mascot-in-tie. Gates pre-critique: 0 em dashes, banned 0, The-starters 4.3% (3/70), rhythm PASS (variance 215.4, short 14.3%, long 37.1%). Phase CRITIQUE round 0."
 }
