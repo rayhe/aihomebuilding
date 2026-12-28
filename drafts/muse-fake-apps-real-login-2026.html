@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="../css/bootstrap.min.css">
+	<link rel="stylesheet" href="../css/print.css" media="print">
+	<title>Five Fake Muse Apps Used Facebook's Real Login Page. Your 2FA Code Worked. That Was the Problem. &mdash; Muse at Work</title>
+	<link rel="canonical" href="https://aihomebuilding.com/stories/muse-fake-apps-real-login-2026.html">
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Article",
+		"headline": "Five Fake Muse Apps Used Facebook's Real Login Page. Your 2FA Code Worked. That Was the Problem.",
+		"description": "Fake Muse apps in Apple's App Store passed review as harmless tools, then switched on a real Facebook login inside their own window and kept the signed-in session. One small publisher line was the only tell.",
+		"image": "https://aihomebuilding.com/images/muse-fake-apps-real-login-2026.jpg",
+		"datePublished": "2026-12-29",
+		"author": { "@type": "Person", "name": "Elena Vasquez" },
+		"publisher": { "@type": "Organization", "name": "Muse at Work", "logo": { "@type": "ImageObject", "url": "https://aihomebuilding.com/favicon.png" } },
+		"mainEntityOfPage": { "@type": "WebPage", "@id": "https://aihomebuilding.com/stories/muse-fake-apps-real-login-2026.html" }
+	}
+	</script>
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Five Fake Muse Apps Used Facebook's Real Login Page. Your 2FA Code Worked. That Was the Problem.">
+	<meta property="og:description" content="Fake Muse apps in Apple's App Store passed review as harmless tools, then switched on a real Facebook login inside their own window and kept the signed-in session. One small publisher line was the only tell.">
+	<meta property="og:url" content="https://aihomebuilding.com/stories/muse-fake-apps-real-login-2026.html">
+	<meta property="og:image" content="https://aihomebuilding.com/images/muse-fake-apps-real-login-2026.jpg?v=51d737b9">
+	<meta property="og:site_name" content="Muse at Work">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="description" content="Fake Muse apps in Apple's App Store passed review as harmless tools, then switched on a real Facebook login inside their own window and kept the signed-in session. One small publisher line was the only tell.">
+</head>
+<body>
+	<div class="article-hero">
+		<img src="../images/muse-fake-apps-real-login-2026.jpg?v=51d737b9" alt="A smartphone on a wooden desk at dusk showing a grid of blank app tiles, one tile lifted and casting a shadow, a small white pocket AI mascot figurine and a padlock beside it" loading="eager">
+		<div class="overlay">
+			<span class="badge">Design &amp; UX</span>
+			<h1>Five Fake Muse Apps Used Facebook's Real Login Page. Your 2FA Code Worked. That Was the Problem.</h1>
+			<div class="byline">By Elena Vasquez &middot; December 29, 2026</div>
+		</div>
+	</div>
+	<div class="article-container">
+		<a href="../index.html" class="back-link">&larr; Back to Muse at Work</a>
+		<article class="article-body">
+<p>Search the App Store for Muse in mid-December and, depending on the day, the first thing you saw could be an ad. Real logo. Familiar name. A tidy promise about an AI assistant or an ads helper, sitting above Meta's own apps in the slot money buys and eyes trust first.</p>
+<p>Almost every signal on that screen was genuine, which is what makes this case worth studying as design rather than as a simple scam story. Security researcher Hussein Saleh found five Muse-themed apps sharing one backend, and Apple has since removed them, <a href="https://www.malwarebytes.com/blog/ai/2026/12/fake-muse-apps-stole-facebook-accounts-even-with-2fa-switched-on">Malwarebytes reported on December 21</a>. Names on the list included Muse Agent - Advertisers, Agen AI - Profit Tracker, Business Manager Pilot AI, Muse: AI Agent - AI Assistant, and Muse Ai Prompt Helper: Agent.</p>
+<p>None was published by Meta Platforms, Inc., and that single fact, hold onto it, was nearly the only honest difference anywhere on the page, set in the smallest type the store allows, below the screenshots, below the ratings, below everything a thumb actually travels across on its way to the install button.</p>
+<h2>A harmless app, until a server said otherwise</h2>
+<p>Review saw a dull tool. Saleh's investigation, published December 17 and <a href="https://www.allthingsmuse.com/articles/fake-muse-apps-app-store-facebook-sessions">reported by The Hacker News on December 19</a>, describes apps that passed Apple's review looking like ordinary AI utilities, then fetched remote configuration from a shared backend, support-url.fly.dev, after installation. A switch in that configuration turned on a Meta-branded screen with a Facebook login button. No update arrived and no second review ever happened, because nothing in the submitted binary needed to change for the screen to change. An app could be one thing on Tuesday, when a reviewer opened it, and another thing on Friday, when you did.</p>
+<p>Apple has a rule written for exactly this shape. Guideline 2.5.19, added in October as a clarification of older policy, bars hidden, dormant, or undocumented features and names removal and developer termination as penalties, <a href="https://extensionbooster.net/blog/app-store-guideline-2-5-19-hidden-features/">per summaries of Apple's guideline text</a>. Rules describe the world as intended, in the calm present tense of policy documents, while remote configuration describes the world as actually shipped, where behavior lives on a server the reviewer never sees, in a file the binary merely fetches, behind a flag that can redraw the entire interface, rename the product on screen, and summon a login page out of nothing, all of it after approval has been granted and the listing has begun collecting the trust that approval was supposed to certify.</p>
+<p>Saleh also described something larger than five apps: a hosted service where an operator could register, add an app by bundle ID, upload a hosted login screen, and activate it from a dashboard. Read that slowly, because impersonation here was not a lone developer with a copied icon and a hopeful listing. It looked like infrastructure other people could rent, which means removing five listings closes five doors in a building with a landlord still holding keys.</p>
+<h2>Why your careful checks passed</h2>
+<p>Tap the button and Facebook's real sign-in page opened, inside a browser window belonging to the fake app. Your password worked because Facebook itself was checking it against its own records, and your two-factor code worked because Facebook itself had sent it to the phone in your other hand, so both proofs were authentic in every way that mattered to the page and useless in the one way that mattered to you. Every cue a decade of security advice taught you to verify, the domain, the familiar layout, the second prompt arriving on cue, verified cleanly.</p>
+<p>Then, quietly, the app kept the result of all that successful proving. A completed login creates a session, the small credential that tells Facebook you already proved who you are, and whoever holds a copy is signed in as you with no password and no code. Malwarebytes puts it plainly: two-factor authentication was spent before the session was taken. From there, an attacker reaches whatever the account controls, Pages, ad accounts and their budgets, and linked Instagram and WhatsApp through Accounts Center.</p>
+<p>Interfaces train us, patiently and over years of daily use, to inspect the page and ignore the frame around it, to check the letterhead and the signature and the familiar arrangement of fields, and never to ask whose hands are holding the envelope or whose drawer the opened letter will be filed in afterward. A login screen is a room, and we have learned to recognize the furniture, the blue button, the field order, the little pause while a code arrives, while the question that actually decides safety is architectural and invisible: whose window is this room inside, and who keeps a copy of the key when I leave?</p>
+<p>Count the signals a careful person could check, one by one, the way a careful person actually would in the thirty seconds before tapping install: logo copied perfectly, name close enough to read as a product variant, store placement bought and therefore prominent, login page genuinely Facebook's own, password accepted without complaint, second factor completed on the first try. Six signals, five of them authentic and one of them rented, against a single line of publisher text that most listings render as metadata rather than as the headline fact it turned out to be. That ratio, six loud signals against one quiet line, is the finding this whole case turns on. A defense that depends on the least salient element on the screen, while every salient element points the other way, is not a user failure waiting to happen. It is a layout decision with predictable casualties.</p>
+<h2>Five is a headline, not a census</h2>
+<p>Later tracking complicates the tidy number, and the complication matters. Saleh's tracker, updated December 23, counted 39 fake Meta apps reported since July 2025 with 38 removed, and one impersonator, Muse: AI Personal Assistant, still live and charging through Apple Pay with no evidence of Facebook session theft, <a href="https://hard.fyi/live/fake-meta-muse-facebook-accounts-dec-2026/">according to a running incident summary</a>. Related Ads Manager impersonators on the same backend were removed December 19 alongside the Muse names. One app on the famous list of five, Muse Ai Prompt Helper: Agent, reportedly wore the name and mascot and charged users without stealing sessions, <a href="https://blog.hotbrains.com.br/2026/12/26/fake-muse-apps-iphone-facebook-session-theft/">per a December 26 review of the tracker</a>.</p>
+<p>So the honest sentence is narrower and messier than the headline that traveled: several fake Muse apps stole sessions outright, at least one impersonated the brand and charged people for the privilege, others copied neighboring Meta products instead, and the whole wave kept moving, listing by listing, after the first removals were announced as closure. Precision here is not pedantry for its own sake, because the two kinds of fake demand entirely different responses from the person holding the phone. If you installed the charging impersonator, your problem is a subscription to cancel and a refund to chase. If you signed in through a session thief, your problem is an open door into everything your account controls, and deleting the app does nothing to close it.</p>
+<p>Removal, in other words, is a store event that happens on Apple's shelves, while compromise is an account event that keeps happening inside your Facebook login until somebody ends the session by hand. Headlines that celebrate the first can quietly convince people the second resolved itself.</p>
+<h2>What to do, in order</h2>
+<p><strong>Check the publisher before the logo.</strong> Meta's official Muse app lists Meta Platforms, Inc. as publisher. Extra words trailing the name, Muse plus a job description, were the shape of the fakes. A copied logo proves nothing, and an ad slot proves only that someone paid.</p>
+<p><strong>Never sign in inside a stranger's window, however genuine the page inside it looks.</strong> If an unfamiliar app asks for Facebook login, close it and open Facebook or Muse directly from your home screen. Legitimate sign-in flows hand you to the real app or a system browser sheet. A login page that lives inside the requesting app, with no way to see whose window holds it, deserves a refusal on principle.</p>
+<p><strong>If you installed one and signed in, treat it as a takeover.</strong> Uninstall the app first, then, from a trusted device that never ran it, open Accounts Center, then Password and security, then Where you're logged in, and sign out of all other sessions, including any that look like your own phone. Change your password after the sessions are ended, not instead of ending them, since a stolen session can outlive a password change. Review linked accounts, Pages, and advertising activity for changes you did not make. If you are locked out entirely and cannot reach those settings at all, Malwarebytes points to facebook.com/hacked as the place where recovery starts.</p>
+<p><strong>Check subscriptions separately, because that wound bleeds in a different ledger.</strong> An impersonator that charged through Apple Pay will not announce itself in your Facebook sessions. Look in your Apple subscriptions for Muse-sounding names you do not recognize and cancel there.</p>
+<h2>What we do not know</h2>
+<p>No victim count has been published, and nobody should invent one. Saleh could not confirm where every stolen session went, because part of the configuration traffic was encrypted. Whether each of the five named apps stole sessions, rather than some stealing and others merely impersonating, remains disputed in the tracker record. Status of the still-live impersonator is as of December 23 and may have changed since. Apple and Meta statements beyond the removals themselves were not in the sources reviewed for this piece.</p>
+<p>Fair counterargument, stated strongly: Apple did remove the apps within days of disclosure, two-factor authentication still defeats the far more common password-reuse attack, and publisher checking is a known, teachable defense. All true. None of it revokes a session already taken, and a defense teachable in a paragraph is not the same as a defense visible in a store listing at the moment of decision, thumb hovering, ad slot glowing.</p>
+<p>Muse is a new kind of product, an agent you hand real work to, and new categories create a naming vacuum that impersonators fill before users learn what the real thing looks like. Until the genuine article is as recognizable as a bank app, the burden sits in odd places: a small publisher line, a frame nobody was taught to inspect, a session list buried three menus deep. Read the small line. It was the only one telling the truth.</p>
+		</article>
+	</div>
+</body>
+</html>
